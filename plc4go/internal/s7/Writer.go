@@ -98,15 +98,7 @@ func (m *Writer) Write(ctx context.Context, writeRequest apiModel.PlcWriteReques
 
 		// Assemble the finished paket
 		m.log.Trace().Msg("Assemble paket")
-		// TODO: why do we use a uint16 above and the cotp a uint8?
-		tpktPacket := readWriteModel.NewTPKTPacket(
-			readWriteModel.NewCOTPPacketData(
-				nil,
-				s7MessageRequest,
-				true,
-				uint8(tpduId),
-			),
-		)
+		tpktPacket := newClass0DataTPKT(s7MessageRequest)
 
 		// Start a new request-transaction (Is ended in the response-handler)
 		transaction := m.tm.StartTransaction("write")
